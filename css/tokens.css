@@ -1,0 +1,117 @@
+/*
+  Direction : cadre cobalt (jour) ou noir (nuit), feuille de travail claire ou sombre,
+  blocs de matière en aplats vifs, comme les cartes colorées et les pastilles des références.
+  Typographie : Plus Jakarta Sans (légère pour les titres, 500-600 pour l'interface),
+  Instrument Serif italique réservée aux chiffres de période.
+*/
+:root {
+  color-scheme: light;
+  --font-ui: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-num: "Instrument Serif", "Times New Roman", serif;
+
+  --frame: #2f68ff;
+  --frame-ink: #ffffff;
+  --frame-ink-2: rgba(255, 255, 255, 0.78);
+  --frame-ink-3: rgba(255, 255, 255, 0.56);
+  --frame-line: rgba(255, 255, 255, 0.24);
+  --frame-hover: rgba(255, 255, 255, 0.14);
+
+  --sheet: #ffffff;
+  --sheet-2: #f3f5fa;
+  --sheet-3: #e7ebf4;
+  --ink: #0c0e14;
+  --ink-2: #4a5165;
+  --ink-3: #6b7388;
+  --line: rgba(12, 14, 20, 0.08);
+  --line-2: rgba(12, 14, 20, 0.17);
+
+  --accent: #2f68ff;
+  --on-accent: #ffffff;
+  --accent-soft: rgba(47, 104, 255, 0.1);
+  --today-tint: rgba(47, 104, 255, 0.045);
+  --lime: #d7f54b;
+  --coral: #ff5b4a;
+  --alert: #d6361f;
+  --on-alert: #ffffff;
+  --alert-soft: rgba(240, 67, 46, 0.11);
+  --focus: #2f68ff;
+  --mk-stroke: rgba(12, 14, 20, 0.55);
+
+  --pop-bg: #ffffff;
+  --overlay: rgba(10, 12, 20, 0.5);
+  --toast-bg: #0c0e14;
+  --toast-ink: #ffffff;
+  --toast-act: #d7f54b;
+  --shadow-pop: 0 18px 44px rgba(12, 14, 20, 0.2), 0 2px 8px rgba(12, 14, 20, 0.1);
+  --shadow-lift: 0 14px 30px rgba(12, 14, 20, 0.28), 0 2px 6px rgba(12, 14, 20, 0.16);
+  --shadow-modal: 0 30px 80px rgba(8, 10, 18, 0.35);
+
+  --gutter: 52px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --frame: #07080b;
+    --frame-ink: #f3f5f9;
+    --frame-ink-2: rgba(243, 245, 249, 0.74);
+    --frame-ink-3: rgba(243, 245, 249, 0.5);
+    --frame-line: rgba(255, 255, 255, 0.1);
+    --frame-hover: rgba(255, 255, 255, 0.07);
+    --sheet: #101218;
+    --sheet-2: #181b23;
+    --sheet-3: #232733;
+    --ink: #f2f4f8;
+    --ink-2: #a8aebd;
+    --ink-3: #7e8598;
+    --line: rgba(255, 255, 255, 0.07);
+    --line-2: rgba(255, 255, 255, 0.15);
+    --accent: #d7f54b;
+    --on-accent: #0c0e14;
+    --accent-soft: rgba(215, 245, 75, 0.12);
+    --today-tint: rgba(215, 245, 75, 0.035);
+    --alert: #ff8a78;
+    --on-alert: #0c0e14;
+    --alert-soft: rgba(255, 110, 90, 0.14);
+    --focus: #d7f54b;
+    --mk-stroke: transparent;
+    --pop-bg: #1a1d27;
+    --overlay: rgba(2, 3, 6, 0.66);
+    --toast-bg: #f2f4f8;
+    --toast-ink: #0c0e14;
+    --toast-act: #2f68ff;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --frame: #07080b;
+  --frame-ink: #f3f5f9;
+  --frame-ink-2: rgba(243, 245, 249, 0.74);
+  --frame-ink-3: rgba(243, 245, 249, 0.5);
+  --frame-line: rgba(255, 255, 255, 0.1);
+  --frame-hover: rgba(255, 255, 255, 0.07);
+  --sheet: #101218;
+  --sheet-2: #181b23;
+  --sheet-3: #232733;
+  --ink: #f2f4f8;
+  --ink-2: #a8aebd;
+  --ink-3: #7e8598;
+  --line: rgba(255, 255, 255, 0.07);
+  --line-2: rgba(255, 255, 255, 0.15);
+  --accent: #d7f54b;
+  --on-accent: #0c0e14;
+  --accent-soft: rgba(215, 245, 75, 0.12);
+  --today-tint: rgba(215, 245, 75, 0.035);
+  --alert: #ff8a78;
+  --on-alert: #0c0e14;
+  --alert-soft: rgba(255, 110, 90, 0.14);
+  --focus: #d7f54b;
+  --mk-stroke: transparent;
+  --pop-bg: #1a1d27;
+  --overlay: rgba(2, 3, 6, 0.66);
+  --toast-bg: #f2f4f8;
+  --toast-ink: #0c0e14;
+  --toast-act: #2f68ff;
+}

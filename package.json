@@ -1,0 +1,12 @@
+{
+  "name": "trame",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Emploi du temps étudiant : application web sans dépendance ni étape de build.",
+  "scripts": {
+    "dev": "npx --yes serve . -l 8080",
+    "start": "npx --yes serve . -l 8080",
+    "test": "node --test tests/domain.test.mjs"
+  }
+}

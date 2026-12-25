@@ -1,0 +1,274 @@
+/*
+  Version téléphone (moins de 700 px).
+  Pensée pour une main : le cadre garde la teinte de la marque, la feuille de travail occupe l'écran,
+  la navigation et l'ajout sont en bas, à portée du pouce. Les détails s'ouvrent en feuilles basses.
+*/
+.tabbar, .daystrip, .pop-scrim { display: none; }
+.blk-short { display: none; }
+.dv-empty { display: none; }
+.pop-scrim { position: fixed; inset: 0; z-index: 59; background: var(--overlay); opacity: 0; transition: opacity 0.2s; }
+.pop-scrim.is-open { opacity: 1; }
+
+@media (max-width: 699px) {
+  :root { --gutter: 38px; }
+  html, body { overscroll-behavior: none; }
+  .tabbar, .pop-scrim { display: flex; }
+  .daystrip:not([hidden]) { display: flex; }
+
+  /* ---------- Coque : feuille + barre d'onglets ---------- */
+  .app {
+    height: 100dvh; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 8px;
+    padding: max(6px, env(safe-area-inset-top)) 6px max(8px, env(safe-area-inset-bottom));
+  }
+
+  .stage { touch-action: pan-y; }
+
+  /* ---------- Barre supérieure ---------- */
+  .bar { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "left right"; padding: 14px 12px 8px 16px; gap: 8px; }
+  .bar-left { grid-area: left; display: grid; justify-items: start; gap: 6px; }
+  .bar-right { grid-area: right; gap: 6px; }
+  .bar-center, .bar-menu, .bar-add { display: none; }
+  .bar-heading { font-size: 21px; gap: 8px; }
+  .bt-big { font-size: 32px; }
+  .bt-sub { margin-top: 5px; font-size: 12.5px; }
+  .nav { gap: 0; }
+  .btn-today.is-here { display: none; }
+  .bar-title { overflow: hidden; }
+  .bar-heading { overflow: hidden; text-overflow: ellipsis; }
+  .nav-btn { width: 44px; height: 44px; }
+  .btn-today { min-height: 44px; height: 44px; padding: 0 12px; color: var(--on-accent); }
+  .pill-alert { font-size: 12px; padding: 6px 10px; }
+
+  /* ---------- Barre d'onglets ---------- */
+  .tabbar { --focus: var(--lime); align-items: center; gap: 10px; }
+  .tabs { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 4px; border-radius: 999px; background: var(--frame-hover); box-shadow: inset 0 0 0 1px var(--frame-line); }
+  .tab { min-height: 48px; border-radius: 999px; font: 600 13.5px/1 var(--font-ui); color: var(--frame-ink-2); transition: background 0.28s var(--ease), color 0.2s; -webkit-user-select: none; user-select: none; }
+  .tab.is-active { background: var(--frame-ink); color: var(--frame); }
+  .fab { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--lime); color: #0c0e14; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.26); transition: transform 0.2s var(--ease); }
+  .fab:active { transform: scale(0.93); }
+  .fab svg { width: 24px; height: 24px; stroke-width: 2.2; }
+
+  /* ---------- Bandeau des jours ---------- */
+  .daystrip { gap: 4px; padding: 0 10px 10px; border-bottom: 1px solid var(--line); }
+  .ds-day { flex: 1; min-width: 0; min-height: 66px; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 0 7px; border-radius: 18px; color: var(--ink-3); transition: background 0.22s var(--ease), color 0.2s; -webkit-user-select: none; user-select: none; }
+  .ds-dow { font: 500 11.5px/1 var(--font-ui); }
+  .ds-num { font: 600 18px/1.15 var(--font-ui); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .ds-dots { display: flex; gap: 3px; height: 5px; }
+  .ds-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--c); }
+  .ds-day.is-today:not(.is-sel) .ds-num { color: var(--accent); }
+  .ds-day.is-sel { background: var(--accent); color: var(--on-accent); }
+  .ds-day.is-sel .ds-num { color: var(--on-accent); }
+  .ds-day.is-sel .ds-dot { box-shadow: 0 0 0 1px color-mix(in srgb, var(--on-accent) 70%, transparent); }
+
+  /* ---------- Journée : une colonne pleine largeur ---------- */
+  .tg[data-mode="day"] .blk { padding: 9px 12px; border-radius: 14px; }
+  .tg[data-mode="day"] .blk-name { font-size: 15px; }
+  .tg[data-mode="day"] .blk-time { font-size: 12.5px; }
+  .dv { position: relative; }
+  .dv-empty { display: block; position: absolute; left: var(--gutter); right: 0; top: 24px; text-align: center; font-size: 13.5px; color: var(--ink-3); pointer-events: none; z-index: 1; }
+  .tg-hour { right: 6px; font-size: 10.5px; }
+
+  /* ---------- Semaine : vue d'ensemble, libellés courts ---------- */
+  .tg[data-mode="week"] .tg-day { padding: 8px 0 8px; }
+  .tg[data-mode="week"] .tg-dow { font-size: 11px; }
+  .tg[data-mode="week"] .blk { padding: 5px 5px; border-radius: 9px; gap: 2px; }
+  .tg[data-mode="week"] .blk-name { display: none; }
+  .tg[data-mode="week"] .blk-short { display: block; font: 700 11.5px/1.2 var(--font-ui); letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tg[data-mode="week"] .blk-time { font-size: 10.5px; }
+  .tg[data-mode="week"] .blk-time .type-pill { display: none; }
+  .tg[data-mode="week"] .blk-time .t-full { display: none; }
+  .tg[data-mode="week"] .blk-time .t-short { display: inline; }
+  @container blk (max-height: 45px) {
+    .tg[data-mode="week"] .blk-time { display: none; }
+    .tg[data-mode="week"] .blk-short { font-size: 11px; }
+  }
+  .tg[data-mode="week"] .blk-warn { top: 2px; right: 2px; }
+  .tg-gap span { font-size: 10.5px; }
+
+  /* ---------- Mois ---------- */
+  .mo { padding: 0 10px 12px; }
+  .mo-head, .mo-week { grid-template-columns: 30px repeat(var(--n), minmax(0, 1fr)); }
+  .mo-head span { padding-left: 6px; font-size: 11.5px; }
+  .mo-wk { padding-left: 2px; }
+  .mo-cell { padding: 5px 3px 4px; }
+  .mo-num { white-space: nowrap; min-width: 24px; height: 24px; padding: 0 5px; font-size: 12px; }
+
+  /* ---------- Menu : la colonne latérale devient une feuille basse ---------- */
+  .rail { inset: auto 0 0 0; width: 100%; height: min(88dvh, 780px); border-radius: 26px 26px 0 0; padding: 12px 14px max(12px, env(safe-area-inset-bottom)) 18px; transform: translateY(104%); }
+  .is-rail-open .rail { transform: none; box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.3); }
+  .rail-top { padding: 4px 0 14px; }
+  .rail-close { width: 44px; height: 44px; }
+  .rail-sub, .rail-period { min-height: 48px; }
+  .rail-link { padding: 11px 16px; }
+  .rail-settings { padding: 13px 20px; }
+
+  /* ---------- Feuilles basses : détails, formulaires, réglages ---------- */
+  .pop { left: 0 !important; right: 0; top: auto !important; bottom: 0; width: 100%; max-width: none; max-height: 82dvh; overflow-y: auto; border-radius: 26px 26px 0 0; border-width: 1px 0 0; padding-bottom: max(8px, env(safe-area-inset-bottom)); transform: translateY(36px); transition: opacity 0.2s, transform 0.32s var(--ease); }
+  .pop::before { content: ""; display: block; width: 38px; height: 4px; border-radius: 4px; margin: 8px auto 0; background: var(--line-2); }
+  .menu-head { padding-top: 12px; }
+  .menu-title { font-size: 18px; }
+  .menu-line { font-size: 14px; }
+  .menu-actions { gap: 8px; padding: 16px 14px 10px; }
+  .menu-actions .btn { min-height: 50px; }
+  .pop .sw-dot { width: 36px; height: 36px; }
+  .pop .swatches { gap: 8px; flex-wrap: wrap; }
+
+  .modal.dialog { width: 100vw; margin: auto 0 var(--vvb, 0px); }
+  .modal.dialog .modal-panel { max-height: calc(var(--vvh, 100dvh) - 10px); border-radius: 26px 26px 0 0; }
+  .modal.sheet { width: 100vw; height: min(94dvh, calc(var(--vvh, 100dvh) - 6px)); margin: auto 0 var(--vvb, 0px); }
+  .modal.sheet .modal-panel { border-radius: 26px 26px 0 0; transform: translateY(36px); }
+  .modal-panel::before { content: ""; flex: none; width: 38px; height: 4px; border-radius: 4px; margin: 8px auto 0; background: var(--line-2); }
+  .modal-head { padding: 10px 14px 6px 20px; }
+  .modal-body { padding: 8px 20px 20px; scroll-padding-bottom: 24px; }
+  .modal-foot { padding: 12px 16px max(14px, env(safe-area-inset-bottom)) 20px; }
+  .modal-foot .btn { min-height: 50px; padding: 0 20px; }
+  .input, select.input, textarea.input { font-size: 16px; min-height: 50px; }
+  .chip, .seg button { min-height: 44px; }
+
+  .toast { bottom: calc(max(8px, env(safe-area-inset-bottom)) + 84px); }
+
+  /* Les libellés longs (« Une semaine sur deux ») passent à la ligne au lieu de déborder. */
+  .modal-body .seg button { min-width: 0; padding-inline: 6px; white-space: normal; line-height: 1.2; }
+  .modal-body input[type="time"] { min-width: 0; padding-inline: 10px; }
+
+  .tg[data-mode="week"] .tg-gap-word { display: none; }
+  .tg[data-mode="week"] .tg-gap span { white-space: nowrap; }
+}
+
+/* ---------- Petits téléphones ---------- */
+@media (max-width: 400px) {
+  .mo-bar { padding: 0 4px; }
+  .mo-bar .mk { display: none; }
+}
+@media (max-width: 359px) {
+  .tabbar { gap: 6px; }
+  .tab { font-size: 12px; }
+  .fab { width: 50px; height: 50px; }
+  .mo-cell { padding-inline: 1px; }
+}
+
+/* ---------- Téléphone en paysage : l'en-tête tient sur une ligne pour laisser la place aux cours ---------- */
+@media (orientation: landscape) and (max-height: 500px) {
+  .app { padding-block: 6px; }
+  .bar { padding: 6px 12px; }
+  .bt-sub { display: none; }
+  .bar-heading { font-size: 18px; }
+  .bt-big { font-size: 26px; }
+  .daystrip { padding-bottom: 4px; }
+  .ds-day { min-height: 44px; padding: 4px 0; border-radius: 12px; }
+  .ds-dots { display: none; }
+  .tg .tg-day { flex-direction: row; justify-content: center; align-items: center; padding: 4px; }
+  .tg-dnum { min-width: 26px; height: 26px; font-size: 15px; }
+  .tabbar { gap: 8px; }
+  .tab { min-height: 36px; }
+  .fab { width: 44px; height: 44px; }
+}
+
+@media (orientation: landscape) and (min-width: 700px) and (max-height: 500px) {
+  .bar { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "left center right"; }
+  .seg-nav { width: 240px; }
+  .app { grid-template-rows: minmax(0, 1fr); }
+}
+
+/* ==========================================================================
+   Téléphone : rien ne déborde, la page reste fixe, les noms complets sont affichés.
+   ========================================================================== */
+@media (max-width: 699px), (max-height: 500px) and (pointer: coarse) {
+  html, body { position: fixed; inset: 0; width: 100%; overflow: hidden; overscroll-behavior: none; }
+
+  /* Formulaire et panneaux : calés sur la zone visible (clavier compris). En-tête et boutons fixes, seul le milieu défile. */
+  .modal.sheet, .modal.dialog.dialog-session { position: fixed; inset: var(--vvt, 0px) 0 auto 0; width: 100%; max-width: 100%; height: var(--vvh, 100dvh); max-height: none; margin: 0; overflow: hidden; }
+  .modal.sheet .modal-panel, .modal.dialog.dialog-session .modal-panel { height: 100%; max-height: 100%; border: 0; border-radius: 0; padding-bottom: 0; }
+  .modal.sheet .modal-panel::before, .modal.dialog-session .modal-panel::before { display: none; }
+  .modal.sheet .modal-head, .modal.dialog-session .modal-head { flex: none; padding-top: max(10px, env(safe-area-inset-top)); border-bottom: 1px solid var(--line); }
+  .modal-foot { flex: none; }
+  .modal-body { overflow-x: hidden; overflow-y: auto; touch-action: pan-y; padding: 12px 16px 24px; }
+  .modal-body > * { flex: none; min-width: 0; max-width: 100%; }
+  .is-keyboard .modal-head { padding-block: max(4px, env(safe-area-inset-top)) 4px; }
+  .is-keyboard .modal-foot { padding-block: 6px; }
+  .is-keyboard .modal-foot .btn { min-height: 42px; }
+
+  /* Safari donne aux champs date et heure une largeur propre qui dépasse de leur colonne. */
+  input[type="date"], input[type="time"] { -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%; overflow: hidden; }
+  input::-webkit-date-and-time-value { margin: 0; text-align: left; }
+  .field-row, .field-row .field { min-width: 0; }
+
+  .chips-subjects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .chips-subjects .chip { min-width: 0; min-height: 44px; padding: 5px 12px; border-radius: 14px; text-align: left; }
+  .chip-label { min-width: 0; line-height: 1.2; overflow-wrap: anywhere; }
+  .repeat-until { flex-direction: column; align-items: stretch; }
+  .row { flex-wrap: wrap; }
+  .row-control { max-width: 100%; }
+}
+
+@media (max-width: 699px) {
+  :root { --gutter: 34px; }
+  .tg-hour { right: 4px; font-size: 10px; }
+
+  .bar-settings { display: grid; width: 44px; height: 44px; }
+  .bar-heading { font-size: 19px; gap: 6px; }
+  .bt-big { font-size: 28px; }
+  .bar { padding-inline: 12px 8px; }
+  .nav-btn { width: 38px; }
+
+  /* Semaine : le nom de la matière, sur plusieurs lignes, à la place du code. */
+  .tg[data-mode="week"] .blk { padding: 4px 3px; }
+  .tg[data-mode="week"] .blk-short { display: none; }
+  .tg[data-mode="week"] .blk-name { display: block; font: 700 10.5px/1.18 var(--font-ui); letter-spacing: -0.02em; white-space: normal; overflow: hidden; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; flex: 0 1 auto; min-height: 0; }
+  .tg[data-mode="week"] .blk-time { flex: none; font-size: 10px; }
+
+  /* Mois : une étiquette par séance, avec le nom. */
+  .mo { padding-inline: 4px; }
+  .mo-head, .mo-week { grid-template-columns: 24px repeat(var(--n), minmax(0, 1fr)); }
+  .mo-bars { left: 24px; padding: 0 2px; }
+  .mo-cell { padding-inline: 2px; }
+  .mo-list { flex-direction: column; flex-wrap: nowrap; gap: 2px; }
+  .mo-chip { flex: none; height: 16px; gap: 0; padding: 0 2px; border-radius: 4px; background: color-mix(in srgb, var(--c) 45%, transparent); font-size: 9.5px; }
+  .mo-chip i, .mo-chip-t { display: none; }
+  .mo-chip .mo-chip-n { display: block; overflow: hidden; white-space: nowrap; text-overflow: clip; }
+  .mo-more { display: block !important; padding-left: 2px; font-size: 10px; }
+  .mo-more[hidden] { display: none !important; }
+}
+
+@media (max-width: 359px) {
+  .bar { gap: 4px; }
+  .bar-right { gap: 2px; }
+  .nav-btn { width: 32px; }
+  .bar-settings { width: 36px; height: 36px; }
+  .bar-heading { font-size: 16px; }
+  .bt-big { font-size: 23px; }
+  .bt-sub { font-size: 11px; }
+  .tg[data-mode="week"] .blk-name { font-size: 9.5px; }
+}
+
+/* Une fois ouvert, un panneau revient exactement à sa place (sinon il reste décalé et son pied sort de l'écran). */
+.modal.sheet.is-open .modal-panel { transform: none; }
+@media (max-height: 500px) and (pointer: coarse) { .ag { display: none; } .dv { grid-template-columns: minmax(0, 1fr); } }
+.modal.dialog.is-open .modal-panel { transform: none; }
+
+/* L'heure actuelle doit tenir dans la marge étroite. */
+@media (max-width: 699px) {
+  :root { --gutter: 38px; }
+  .tg-now-tag span { padding-inline: 3px; font-size: 10px; }
+}
+
+@media (max-width: 699px) {
+  /* Colonnes étroites (sept jours) : texte plus petit, coupé proprement. */
+  @container blk (max-width: 52px) {
+    .tg[data-mode="week"] .blk-name { font-size: 9.5px; letter-spacing: -0.03em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+    .tg[data-mode="week"] .blk-time { font-size: 9px; }
+  }
+  /* Séances simultanées : abréviation seule ; le contour rouge signale le chevauchement. */
+  @container blk (max-width: 36px) {
+    .tg[data-mode="week"] .blk-name, .tg[data-mode="week"] .blk-time, .tg[data-mode="week"] .blk-warn { display: none; }
+    .tg[data-mode="week"] .blk-short { display: block; font: 700 9px/1.2 var(--font-ui); letter-spacing: -0.04em; overflow: hidden; white-space: nowrap; text-overflow: clip; }
+  }
+  .tg[data-mode="day"] .blk.has-conflict { padding-right: 28px; }
+  .toast { width: max-content; }
+}
+
+@media (max-width: 359px) {
+  .modal-foot { padding-inline: 10px; gap: 4px; }
+  .modal-foot .btn { min-width: 0; padding: 0 12px; }
+  .mo-num { min-width: 0; padding: 0 2px; font-size: 11px; letter-spacing: -0.02em; }
+}
